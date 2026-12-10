@@ -13,11 +13,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.0
-      - run: npm ci
-      - run: npm run verify
-      - run: npm run build:site
-      - run: npm run pack:local
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run verify
+      - run: bun run build:site
+      - run: bun run pack:local
+  database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: supabase start
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - run: |
+          DB_URL=$(supabase status -o env | grep '^DB_URL=' | cut -d= -f2- | tr -d '"')
+          test -n "$DB_URL"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -f supabase/tests/accounts.sql
+      - if: always()
+        continue-on-error: true
+        run: supabase stop

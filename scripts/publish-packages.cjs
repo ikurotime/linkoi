@@ -14,7 +14,7 @@ function npm(args) {
 function publishPackages(directory, expected, run = npm) {
   const plan = JSON.parse(readFileSync(join(directory, 'release-plan.json')));
   const { packages: packed, ...metadata } = plan;
-  assert.deepEqual({ ...metadata, packages: packed.map(({ filename, integrity, ...pkg }) => pkg) }, expected, 'Artifact does not match the validated release plan');
+  assert.deepEqual({ ...metadata, packages: packed.map(({ filename: _filename, integrity: _integrity, ...pkg }) => pkg) }, expected, 'Artifact does not match the validated release plan');
   if (!['next', 'latest'].includes(plan.distTag)) throw new Error('Unexpected npm dist-tag');
   for (const pkg of plan.packages) {
     if (!packages.some(item => item.path === pkg.path && item.name === pkg.name)) throw new Error('Package is not publishable');

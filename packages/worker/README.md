@@ -7,13 +7,13 @@ Linkoi's Hono application for Cloudflare Workers. Requires `@linkoi/core` and a 
 From the repository root:
 
 ```sh
-npm run build
+bun run build
 cd packages/worker
 cp wrangler.example.json wrangler.json
-npx wrangler dev --config wrangler.json
+bunx wrangler dev --config wrangler.json
 ```
 
-For a remote deployment, create your own namespace with `npx wrangler kv namespace create META_CACHE`, then replace the placeholder ID in `wrangler.json`. Set `SELF_HOSTS` to your Worker hostname. Set secrets using `npx wrangler secret put API_KEY --config wrangler.json` and optionally `YOUTUBE_API_KEY`. Deploy deliberately with `npx wrangler deploy --config wrangler.json`.
+For a remote deployment, create your own namespace with `bunx wrangler kv namespace create META_CACHE`, then replace the placeholder ID in `wrangler.json`. Set `SELF_HOSTS` to your Worker hostname. Set secrets using `bunx wrangler secret put API_KEY --config wrangler.json` and optionally `YOUTUBE_API_KEY`. Deploy deliberately with `bunx wrangler deploy --config wrangler.json`.
 
 No production account IDs, KV IDs, or secrets are included.
 
@@ -24,6 +24,7 @@ No production account IDs, KV IDs, or secrets are included.
 - `fallback` is deprecated and ignored. All extraction uses Linkoi’s own parser.
 - `DELETE /?url=...` invalidates one cache key.
 - `GET /health` returns `{ ok: true }`.
+- Responses include `x-request-id` and `x-linkoi-cache` headers.
 
 When API_KEY is configured, all routes require `Authorization: Bearer <key>`. Without it, routes including cache invalidation are public. No per-customer authentication, quotas, or rate limiting is included.
 

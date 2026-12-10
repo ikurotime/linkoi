@@ -1,9 +1,11 @@
 {
   "name": "linkoi-site",
+  "main": "site.js",
   "compatibility_date": "2026-09-24",
   "workers_dev": true,
   "assets": {
     "directory": "../site/dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page"
   },
   "routes": [

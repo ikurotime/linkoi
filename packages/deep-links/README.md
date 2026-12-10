@@ -66,9 +66,9 @@ service may use its own slugs and domain without changing the resolver.
 From this directory after installing dev dependencies:
 
 ```sh
-npm run build
+bun run build
 npm test
-npm run check
+bun run check
 npm pack
 ```
 
@@ -77,7 +77,7 @@ the license and manifest. The artifact runs in Node, Bun and browser/Worker ESM 
 that provide the standard `URL` and `URLSearchParams` APIs. No bundler or
 TypeScript loader is needed to consume the compiled package.
 
-Install root dev dependencies with `npm ci`. The repository's `npm run verify`
+Install root dev dependencies with `bun install`. The repository's `bun run verify`
 builds all packages, checks their types and runs the Bun tests. Deep-link tests
 use no live network requests.
 
