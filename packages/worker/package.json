@@ -1,5 +1,5 @@
 {
-  "version": "0.1.1",
+  "version": "0.2.0",
   "type": "module",
   "license": "PolyForm-Shield-1.0.0",
   "author": "David Huertas",
@@ -35,10 +35,10 @@
     "hono": "^4.13.4"
   },
   "peerDependencies": {
-    "@linkoi/core": "^0.1.1"
+    "@linkoi/core": "^0.2.0"
   },
   "devDependencies": {
-    "@linkoi/core": "0.1.1",
+    "@linkoi/core": "0.2.0",
     "wrangler": "^4.126.0",
     "@cloudflare/workers-types": "^5.20260822.1"
   },

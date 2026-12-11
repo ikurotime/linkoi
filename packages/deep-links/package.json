@@ -1,6 +1,6 @@
 {
   "name": "@linkoi/deep-links",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Framework-independent video URL validation and mobile app links.",
   "type": "module",
   "sideEffects": false,
