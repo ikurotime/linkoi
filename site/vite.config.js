@@ -19,5 +19,5 @@ export default defineConfig({
         (_, open, language, bar, code) => open + language + bar + engine.codeToHtml(decode(code), { lang: { ts: 'typescript', sh: 'shellscript', json: 'json' }[language], theme: 'github-dark' }));
     }
   }],
-  build: { rollupOptions: { input: [resolve(root, 'index.html'), resolve(root, 'dashboard/index.html'), resolve(root, 'docs/index.html'), ...pages], output: { manualChunks: { 'dashboard-react': ['react', 'react-dom'], 'dashboard-query': ['@tanstack/react-query'], 'dashboard-supabase': ['@supabase/supabase-js'] } } } }
+  build: { rollupOptions: { input: [resolve(root, 'index.html'), resolve(root, 'dashboard/index.html'), resolve(root, 'docs/index.html'), ...pages], output: { manualChunks: { 'dashboard-query': ['@tanstack/react-query'], 'dashboard-router': ['react-router-dom'], 'dashboard-supabase': ['@supabase/supabase-js'] } } } }
 });
