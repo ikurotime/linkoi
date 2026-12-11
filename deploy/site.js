@@ -7,9 +7,21 @@ const securityHeaders = {
   'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=()',
 };
 
+function isDashboardRoute(pathname) {
+  return /^\/dashboard(?:\/.*)?$/.test(pathname) && !/\.[^/]+$/.test(pathname);
+}
+
 export default {
   async fetch(request, env) {
-    const response = await env.ASSETS.fetch(request);
+    const url = new URL(request.url);
+    let response;
+    if ((request.method === 'GET' || request.method === 'HEAD') && isDashboardRoute(url.pathname)) {
+      const target = new URL('/dashboard/index.html', url);
+      target.search = url.search;
+      response = await env.ASSETS.fetch(new Request(target, request));
+    } else {
+      response = await env.ASSETS.fetch(request);
+    }
     const headers = new Headers(response.headers);
     for (const [name, value] of Object.entries(securityHeaders)) headers.set(name, value);
     return new Response(response.body, {

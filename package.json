@@ -9,7 +9,7 @@
   "scripts": {
     "build": "bun run --filter \"*\" --sequential build",
     "check": "bun run build && bun run --filter \"*\" --sequential check && tsc --noEmit -p site/tsconfig.json",
-    "test": "bun test packages deploy && node --test scripts/*.test.cjs",
+    "test": "bun test packages deploy site/dashboard && node --test scripts/*.test.cjs",
     "verify": "bun run check && bun run test && bun run lint",
     "lint": "oxlint --deny-warnings",
     "dev:site": "vite site --host 127.0.0.1",
@@ -29,6 +29,7 @@
     "oxlint": "^1.97.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
     "shiki": "^4.4.3",
     "typescript": "6.0.3",
     "vite": "^6.1.0",
