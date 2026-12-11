@@ -30,12 +30,12 @@ Install with `npm install @linkoi/client`. Accounts start with 1,000 metadata re
 
 ## Develop locally
 
-Requires Node.js 22+, npm, and Bun 1.4 for tests.
+Requires Bun 1.4.5 and Node.js 22+ for release scripts.
 
 ```sh
-npm ci
-npm run verify
-npm run dev:site
+bun install
+bun run verify
+bun run dev:site
 ```
 
 The example below runs after installing `@linkoi/core`.
@@ -53,7 +53,7 @@ const local = await fromHtml(
 )
 ```
 
-[Core API](./packages/core/README.md) · [Deploy the Worker](./packages/worker/README.md) · [Tabstash migration](./docs/migration.md) · [Brand assets](./brand/README.md)
+[Core API](./packages/core/README.md) · [Deploy the Worker](./packages/worker/README.md) · [Observability](./docs/observability.md) · [Tabstash migration](./docs/migration.md) · [Brand assets](./brand/README.md)
 
 ## What it extracts
 

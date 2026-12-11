@@ -16,7 +16,7 @@ export interface ExtractOptions {
 }
 
 /** Extract supplied HTML without making any network requests. */
-export async function fromHtml(html: string, url: string, options: Pick<ExtractOptions, 'fallback'> = {}): Promise<Metadata> {
+export async function fromHtml(html: string, url: string, _options: Pick<ExtractOptions, 'fallback'> = {}): Promise<Metadata> {
   const base = assertSafeUrl(url, []);
   return normalize(await extractRawTags(html), base.toString());
 }

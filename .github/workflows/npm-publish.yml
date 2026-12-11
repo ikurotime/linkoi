@@ -65,16 +65,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: source/package-lock.json
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.0
-      - run: npm ci
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
         working-directory: source
-      - run: npm run verify
+      - run: bun run verify
         working-directory: source
-      - run: npm run build:site
+      - run: bun run build:site
         working-directory: source
       - name: Pack only selected packages
         env:

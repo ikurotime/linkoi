@@ -10,10 +10,13 @@ The Cloudflare gateway sends user keys to the account function for authorization
 
 1. Apply the SQL files in `supabase/migrations` in order to your Supabase project.
 2. Enable GitHub Auth. Configure the OAuth callback as `https://PROJECT.supabase.co/auth/v1/callback`, Site URL as your site origin, and allow its `/dashboard/` redirect.
-3. Deploy `supabase/functions/linkoi-accounts/index.ts`, including its relative dependency in `packages/accounts/src/handler.ts`. Disable platform JWT verification for this function because it performs custom session/API-key verification itself. The Supabase runtime supplies `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`; never put the service-role key in the website.
-4. Set the public project URL and publishable key in `site/dashboard/dashboard.js`, and the exact allowed site origin in `packages/accounts/src/handler.ts`.
-5. Configure `ACCOUNTS_URL` and `SUPABASE_PUBLISHABLE_KEY` in `deploy/api.jsonc`. Set the Cloudflare `EXTRACTION_API_KEY` secret to match the backing extractor's `API_KEY`. Deploy the gateway and website.
+3. Deploy `supabase/functions/linkoi-accounts/index.ts`, including its relative dependencies in `packages/accounts/src`. Disable platform JWT verification for this function because it performs custom session/API-key verification itself. The Supabase runtime supplies `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`; never put the service-role key in the website.
+4. Set `SITE_ORIGINS` in the Edge Function environment to a comma-separated list of allowed dashboard origins. Include `https://linkoi.dev` and both local development origins if needed: `http://127.0.0.1:4323` and `http://localhost:4323`.
+5. Copy `site/.env.example` to `site/.env` and set `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_ACCOUNTS_URL`, and `VITE_API_BASE_URL` for the website build.
+6. Configure `ACCOUNTS_URL` and `SUPABASE_PUBLISHABLE_KEY` in `deploy/api.jsonc`. Set the Cloudflare `EXTRACTION_API_KEY` secret to match the backing extractor's `API_KEY`. Set `ENVIRONMENT` and `VERSION` for log records. Deploy the gateway and website.
 
-The default account allowance is 1,000 metadata requests per UTC month and 60 per UTC minute, with at most 10 active keys. Counters are shared by all keys belonging to the account. Admitted requests consume quota even if extraction later fails. Health checks do not consume quota. Hosted cache deletion is disabled.
+The default account allowance is 1,000 metadata requests per UTC month and 60 per UTC minute, with at most 10 active keys. Counters are shared by all keys belonging to the account. Admitted requests consume quota even if extraction later fails. Health checks do not consume quota, but the hosted gateway still requires an API key for `/health`. Hosted cache deletion is disabled.
+
+The accounts function writes structured JSON logs with request identifiers, route, status, duration, environment, version, and safe account or key identifiers. Set the Edge Function `ENVIRONMENT` and `VERSION` variables for those fields. Authorization headers, keys, hashes, and request bodies are never logged. See [observability](./observability.md).
 
 Do not remove the service-role column grant on `auth.users`: the invoker function needs the ID and disabled/deleted status columns to reject disabled accounts. It has no grant to read password or identity fields.
