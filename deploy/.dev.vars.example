@@ -1,6 +1,7 @@
 ACCOUNTS_URL=https://fgkhrbvpsgvdoxqamnzi.supabase.co/functions/v1/linkoi-accounts
 SUPABASE_PUBLISHABLE_KEY=sb_publishable_zXjCxp2htQ7zzEYoKx4oBg_4AUxIYeH
 EXTRACTION_API_KEY=
+ACCOUNTS_EVENT_SECRET=
 UPSTREAM_TIMEOUT_MS=15000
 ENVIRONMENT=development
 VERSION=dev

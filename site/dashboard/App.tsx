@@ -5,8 +5,10 @@ import { DashboardLayout } from './components/DashboardLayout';
 import { Login } from './components/Login';
 import { StatusMessage } from './components/StatusMessage';
 import { KeysPage } from './pages/KeysPage';
+import { LogsPage } from './pages/LogsPage';
 import { OverviewPage } from './pages/OverviewPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { UsagePage } from './pages/UsagePage';
 
 export function App() {
   const { session, loading, error } = useSession();
@@ -31,6 +33,8 @@ export function App() {
           <Route element={<DashboardLayout session={session} onSignOut={signOut} />}>
             <Route index element={<OverviewPage />} />
             <Route path="keys" element={<KeysPage />} />
+            <Route path="usage" element={<UsagePage />} />
+            <Route path="logs" element={<LogsPage />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>

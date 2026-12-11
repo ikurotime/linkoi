@@ -144,3 +144,64 @@ export function createKey(name: string): Promise<CreatedKey> {
 export function revokeKey(id: string): Promise<{ revoked: true }> {
   return request<{ revoked: true }>(`/keys/${id}`, 'DELETE');
 }
+
+export interface UsageDay {
+  day: string;
+  key_id: string;
+  requests: number;
+  success: number;
+  client_errors: number;
+  server_errors: number;
+  rate_limited: number;
+  cache_hits: number;
+  cache_misses: number;
+  latency_ms_sum: number;
+  latency_samples: number;
+}
+
+export interface UsageKey {
+  id: string;
+  name: string;
+  prefix: string;
+}
+
+export interface UsageSeries {
+  days: UsageDay[];
+  keys: UsageKey[];
+}
+
+export type StatusClass = 'success' | 'client' | 'server' | 'rate_limited';
+
+export interface RequestEvent {
+  request_id: string;
+  key_id: string;
+  created_at: string;
+  status: number;
+  cache: string | null;
+  latency_ms: number;
+  error_code: string | null;
+}
+
+export interface EventPage {
+  events: RequestEvent[];
+}
+
+export interface EventQuery {
+  limit?: number;
+  before?: string | null;
+  statusClass?: StatusClass;
+  keyId?: string;
+}
+
+export function getUsageSeries(days: number, signal?: AbortSignal): Promise<UsageSeries> {
+  return request<UsageSeries>(`/usage/series?days=${encodeURIComponent(String(days))}`, 'GET', undefined, signal);
+}
+
+export function getEvents(query: EventQuery = {}, signal?: AbortSignal): Promise<EventPage> {
+  const params = new URLSearchParams();
+  params.set('limit', String(query.limit ?? 50));
+  if (query.before) params.set('before', query.before);
+  if (query.statusClass) params.set('status_class', query.statusClass);
+  if (query.keyId) params.set('key_id', query.keyId);
+  return request<EventPage>(`/events?${params.toString()}`, 'GET', undefined, signal);
+}

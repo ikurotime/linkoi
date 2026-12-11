@@ -66,6 +66,7 @@ export function OverviewPage() {
         <section className="panel">
           <div className="panel-heading">
             <h2>Usage snapshot</h2>
+            <Link to="/usage">Details ↗</Link>
           </div>
           <dl className="stat-list">
             <div>
