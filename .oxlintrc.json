@@ -34,7 +34,7 @@
       "files": [
         "scripts/**",
         "deploy/**",
-        "packages/accounts/src/logging.ts",
+        "packages/accounts/src/handler.ts",
         "packages/worker/src/logging.ts",
         "site/dashboard/logger.ts",
         "**/*.test.ts",

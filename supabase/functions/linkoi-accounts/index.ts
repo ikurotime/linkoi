@@ -1,6 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.117.1';
-import { accountHandler } from '../../../packages/accounts/src/handler.ts';
-import { logEvent, type LogFn } from '../../../packages/accounts/src/logging.ts';
+import { accountHandler, logEvent, type LogFn } from '../../../packages/accounts/src/handler.ts';
 const client=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false,autoRefreshToken:false}});
 const fields='id,name,prefix,created_at,revoked_at,last_used_at,requests_total';
 const origins=(Deno.env.get('SITE_ORIGINS')??'https://linkoi.dev,http://127.0.0.1:4323,http://localhost:4323,http://127.0.0.1:5173,http://localhost:5173').split(',').map(origin=>origin.trim()).filter(Boolean);

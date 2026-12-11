@@ -1,6 +1,5 @@
 import {expect,it} from 'bun:test';
-import {accountHandler,digest,type Store,type HandlerOptions} from './handler.js';
-import type {LogFields, LogLevel} from './logging.js';
+import {accountHandler,digest,type Store,type HandlerOptions,type LogFields,type LogLevel} from './handler.js';
 
 interface LogEntry { level: LogLevel; event: string; fields: LogFields }
 

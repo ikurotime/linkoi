@@ -1,5 +1,5 @@
 import { expect, it } from 'bun:test';
-import { errorDetails, redact, redactText } from './logging.js';
+import { errorDetails, redact, redactText } from './handler.js';
 
 it('redacts credential fields and urls recursively', () => {
   const output = redact({
