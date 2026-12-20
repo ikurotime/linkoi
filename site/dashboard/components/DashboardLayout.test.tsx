@@ -24,4 +24,6 @@ it('renders the dashboard shell and active route', () => {
   expect(html).toContain('API keys');
   expect(html).toContain('Keys content');
   expect(html).toContain('href="/dashboard/keys"');
+  expect(html).toContain('href="/dashboard/usage"');
+  expect(html).toContain('href="/dashboard/logs"');
 });

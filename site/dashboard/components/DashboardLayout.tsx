@@ -10,12 +10,16 @@ export interface DashboardContext {
 const titles: Record<string, string> = {
   '/': 'Overview',
   '/keys': 'API keys',
+  '/usage': 'Usage',
+  '/logs': 'Logs',
   '/settings': 'Settings',
 };
 
 const navItems = [
   { to: '/', label: 'Overview', end: true },
   { to: '/keys', label: 'API keys', end: false },
+  { to: '/usage', label: 'Usage', end: false },
+  { to: '/logs', label: 'Logs', end: false },
   { to: '/settings', label: 'Settings', end: false },
 ];
 

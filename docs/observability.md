@@ -42,7 +42,7 @@ Use `error` for failed operations that need investigation, `warn` for rejected a
 
 ## Storage and retention
 
-Cloudflare Workers Logs, Logpush, and Analytics Engine cover the gateway and extractor. Supabase logs cover the Edge Function and Postgres. The dashboard reports Web Vitals and browser errors through the structured client logger. Add an external error tracker when the retention and privacy policy allow it. Start with 7 to 30 days of operational retention and a longer retention period for audit records. Restrict access to logs and document the retention period before storing user identifiers.
+Cloudflare Workers Logs, Logpush, and Analytics Engine cover the gateway and extractor. Supabase stores request telemetry in `linkoi_usage_daily` and `linkoi_request_events`; the latter stores request identifiers, status, cache state, latency, and error codes but never target URLs. Supabase logs cover the Edge Function and Postgres. The dashboard reports Web Vitals and browser errors through the structured client logger. Add an external error tracker when the retention and privacy policy allow it. Start with 7 to 30 days of operational retention and a longer retention period for audit records. Restrict access to logs and document the retention period before storing user identifiers. Request events currently have no automatic pruning job; add one before retention becomes a compliance requirement.
 
 ## Alerts
 
