@@ -27,7 +27,7 @@ it('adds security headers to asset responses', async () => {
 it('serves the dashboard shell for client-side routes', async () => {
   const { ASSETS, requested } = assets();
   await site.fetch(new Request('https://linkoi.dev/dashboard/keys?from=nav'), { ASSETS });
-  expect(requested).toEqual(['https://linkoi.dev/dashboard/index.html?from=nav']);
+  expect(requested).toEqual(['https://linkoi.dev/dashboard/?from=nav']);
 });
 
 it('does not rewrite static assets or non-dashboard routes', async () => {
