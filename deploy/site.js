@@ -16,7 +16,7 @@ export default {
     const url = new URL(request.url);
     let response;
     if ((request.method === 'GET' || request.method === 'HEAD') && isDashboardRoute(url.pathname)) {
-      const target = new URL('/dashboard/index.html', url);
+      const target = new URL('/dashboard/', url);
       target.search = url.search;
       response = await env.ASSETS.fetch(new Request(target, request));
     } else {
